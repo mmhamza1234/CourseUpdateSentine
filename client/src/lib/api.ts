@@ -1,3 +1,52 @@
+// API configuration for frontend
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+export const api = {
+  baseURL: API_URL,
+  
+  async fetch(endpoint: string, options?: RequestInit) {
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    });
+    
+    if (!response.ok) {
+      throw new Error(`API error: ${response.statusText}`);
+    }
+    
+    return response.json();
+  },
+  
+  get(endpoint: string) {
+    return this.fetch(endpoint);
+  },
+  
+  post(endpoint: string, data: any) {
+    return this.fetch(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  
+  put(endpoint: string, data: any) {
+    return this.fetch(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  },
+  
+  delete(endpoint: string) {
+    return this.fetch(endpoint, {
+      method: 'DELETE',
+    });
+  },
+};
+
+// Legacy function for backwards compatibility
 export async function apiRequest(
   method: string,
   url: string,
