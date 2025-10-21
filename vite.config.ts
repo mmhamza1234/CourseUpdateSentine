@@ -34,4 +34,6 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
+  // GitHub Pages configuration
+  base: process.env.NODE_ENV === 'production' ? '/CourseUpdateSentine/' : '/',
 });
